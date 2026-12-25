@@ -1,15 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import type { ChangeEvent, ReactNode } from "react";
+import type { ChangeEvent, DragEvent, ReactNode } from "react";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, BatteryCharging, BrainCircuit,
+  ArrowDown, ArrowRight, ArrowUpRight, BatteryCharging, BrainCircuit, Camera, CameraOff,
   Check, CircuitBoard, Database, Earth, Eye, Leaf, Loader2, Lock,
-  Menu, Monitor, Recycle, ScanLine, ShieldAlert, Smartphone, Sparkles, Upload, X,
+  Menu, Monitor, Recycle, ScanLine, Smartphone, Sparkles, Trash2, Upload, X,
 } from "lucide-react";
+import { KnowledgeHubSection } from "@/components/KnowledgeHubSection";
+import { PredictionResultCard } from "@/components/PredictionResultCard";
 import {
   fetchAdminAnalyticsAndHistory,
   fetchRecommendations,
   predictEwasteImage,
 } from "@/lib/api";
+import {
+  captureVideoFrameAsFile,
+  getCameraErrorMessage,
+  stopMediaStream,
+} from "@/lib/webcam";
 import type {
   AnalyticsSummary,
   CategoryDistributionItem,
@@ -89,8 +96,17 @@ export default function Home() {
   const [imageFailed, setImageFailed] = useState(false);
   const artRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const inFlightRef = useRef(false);
+
+  const [inputMode, setInputMode] = useState<"upload" | "camera">("upload");
+  const [cameraActive, setCameraActive] = useState(false);
+  const [autoScan, setAutoScan] = useState(false);
+  const [cameraError, setCameraError] = useState<string | null>(null);
 
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [isDragOver, setIsDragOver] = useState(false);
   const [isClassifying, setIsClassifying] = useState(false);
   const [classificationError, setClassificationError] = useState<string | null>(null);
   const [prediction, setPrediction] = useState<PredictionResponse | null>(null);
@@ -113,16 +129,28 @@ export default function Home() {
     };
   }, [previewUrl]);
 
-  const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  const stopCamera = () => {
+    setAutoScan(false);
+    setCameraActive(false);
+    stopMediaStream(streamRef.current);
+    streamRef.current = null;
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+  };
 
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(URL.createObjectURL(file));
+  useEffect(() => {
+    return () => {
+      stopMediaStream(streamRef.current);
+      streamRef.current = null;
+    };
+  }, []);
+
+  const classifyFile = async (file: File) => {
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
     setIsClassifying(true);
     setClassificationError(null);
-    setPrediction(null);
-    setRecyclingInfo(null);
 
     try {
       const predResult = await predictEwasteImage(file);
@@ -132,10 +160,105 @@ export default function Home() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Unable to reach classification service.";
       setClassificationError(msg);
+      setAutoScan(false);
     } finally {
+      inFlightRef.current = false;
       setIsClassifying(false);
-      event.target.value = "";
     }
+  };
+
+  const startCamera = async () => {
+    setCameraError(null);
+    setClassificationError(null);
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCameraError("Webcam access is not supported in this browser or context (requires HTTPS or localhost).");
+      return;
+    }
+    try {
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment", width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false,
+        });
+      } catch {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      }
+      streamRef.current = stream;
+      setCameraActive(true);
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        await videoRef.current.play().catch(() => undefined);
+      }
+    } catch (err) {
+      stopCamera();
+      setCameraError(getCameraErrorMessage(err));
+    }
+  };
+
+  useEffect(() => {
+    if (cameraActive && videoRef.current && streamRef.current && videoRef.current.srcObject !== streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+      videoRef.current.play().catch(() => undefined);
+    }
+  }, [cameraActive]);
+
+  const handleCaptureAndClassify = async () => {
+    if (!videoRef.current || inFlightRef.current) return;
+    const frameFile = await captureVideoFrameAsFile(videoRef.current, 256, 0.85);
+    if (!frameFile) return;
+    await classifyFile(frameFile);
+  };
+
+  useEffect(() => {
+    if (!cameraActive || !autoScan) return;
+    // 1.4 frames/sec (700ms) with inFlightRef guard to avoid overlapping requests
+    const timer = window.setInterval(() => {
+      void handleCaptureAndClassify();
+    }, 700);
+    return () => window.clearInterval(timer);
+  }, [cameraActive, autoScan]);
+
+  const handleModeSwitch = (mode: "upload" | "camera") => {
+    if (mode === inputMode) return;
+    if (mode === "upload") {
+      stopCamera();
+    }
+    setCameraError(null);
+    setClassificationError(null);
+    setInputMode(mode);
+  };
+
+  const handleSelectedFile = async (file: File) => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(URL.createObjectURL(file));
+    setPrediction(null);
+    setRecyclingInfo(null);
+    await classifyFile(file);
+  };
+
+  const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    await handleSelectedFile(file);
+    event.target.value = "";
+  };
+
+  const handleClearImage = () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(null);
+    setPrediction(null);
+    setRecyclingInfo(null);
+    setClassificationError(null);
+  };
+
+  const handleDrop = async (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setIsDragOver(false);
+    if (inputMode !== "upload") return;
+    const file = event.dataTransfer.files?.[0];
+    if (!file) return;
+    await handleSelectedFile(file);
   };
 
   const handleLoadAdminAnalytics = async () => {
@@ -207,7 +330,7 @@ export default function Home() {
             <p className="hero-subtitle">Intelligent Electronic Waste<br className="desktop-break" /> Classification &amp; Recycling System</p>
             <p className="hero-description">An intelligent computer vision platform that identifies electronic waste, analyzes its categories and guides responsible recycling through machine learning.</p>
             <div className="hero-actions">
-              <a className="button button-lime" href="#classification">Explore classification <ArrowRight size={17} /></a>
+              <a className="button button-lime" href="#classification">Start Classification <ArrowRight size={17} /></a>
               <a className="button button-ghost" href="#technology"><span className="play-mark"><span /></span> Discover our technology</a>
             </div>
             <div className="hero-proof"><span className="proof-line" /><span>FROM DISCARDED <b>→</b> RECOGNIZED <b>→</b> RECOVERED</span></div>
@@ -257,7 +380,29 @@ export default function Home() {
           <Reveal className="classification-intro">
             <div className="eyebrow"><span className="eyebrow-number">02</span> FROM IMAGE TO INSIGHT</div>
             <h2>A new lens<br />on <em>old devices.</em></h2>
-            <p>Upload a JPEG or PNG image of electronic waste to run live classification and receive category-specific recycling and safety guidance.</p>
+            <p>Upload a JPEG or PNG image, or switch to your laptop webcam for live classification and category-specific recycling guidance.</p>
+            <div style={{ display: "flex", gap: "0.5rem", marginBottom: "0.9rem", flexWrap: "wrap" }} role="tablist" aria-label="Classification input mode">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={inputMode === "upload"}
+                className={inputMode === "upload" ? "button button-lime" : "button button-ghost"}
+                style={{ padding: "0.5rem 0.95rem", fontSize: "0.85rem" }}
+                onClick={() => handleModeSwitch("upload")}
+              >
+                <Upload size={15} /> Upload Image
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={inputMode === "camera"}
+                className={inputMode === "camera" ? "button button-lime" : "button button-ghost"}
+                style={{ padding: "0.5rem 0.95rem", fontSize: "0.85rem" }}
+                onClick={() => handleModeSwitch("camera")}
+              >
+                <Camera size={15} /> Live Camera
+              </button>
+            </div>
             <input
               ref={fileInputRef}
               type="file"
@@ -266,57 +411,106 @@ export default function Home() {
               style={{ display: "none" }}
               aria-label="Upload e-waste image"
             />
-            <button
-              type="button"
-              className="button button-lime"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={isClassifying}
-            >
-              {isClassifying ? <><Loader2 size={17} className="animate-spin" /> Classifying...</> : <><Upload size={17} /> Upload e-waste image</>}
-            </button>
+            {inputMode === "upload" ? (
+              <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", alignItems: "center" }}>
+                <button
+                  type="button"
+                  className="button button-lime"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isClassifying}
+                >
+                  {isClassifying ? <><Loader2 size={17} className="animate-spin" /> Classifying...</> : <><Upload size={17} /> Upload e-waste image</>}
+                </button>
+                {previewUrl && (
+                  <button type="button" className="ewv-clear-btn" onClick={handleClearImage} disabled={isClassifying}>
+                    <Trash2 size={14} /> Clear
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", alignItems: "center" }}>
+                {!cameraActive ? (
+                  <button type="button" className="button button-lime" onClick={startCamera}>
+                    <Camera size={17} /> Start Camera
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="button button-lime"
+                      onClick={handleCaptureAndClassify}
+                      disabled={isClassifying}
+                    >
+                      {isClassifying ? <><Loader2 size={17} className="animate-spin" /> Classifying...</> : <><ScanLine size={17} /> Capture &amp; Classify</>}
+                    </button>
+                    <button
+                      type="button"
+                      className="button button-ghost"
+                      onClick={() => setAutoScan((v) => !v)}
+                    >
+                      {autoScan ? "Pause Auto (~1.4 fps)" : "Auto Scan (~1.4 fps)"}
+                    </button>
+                    <button type="button" className="button button-ghost" onClick={stopCamera}>
+                      <CameraOff size={16} /> Stop Camera
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+            {cameraError && (
+              <div style={{ marginTop: "1rem", padding: "0.85rem 1rem", borderRadius: "10px", background: "rgba(239,68,68,0.14)", border: "1px solid rgba(239,68,68,0.4)", color: "#fecaca", fontSize: "0.9rem" }}>
+                <strong>Camera Error:</strong> {cameraError}
+              </div>
+            )}
             {classificationError && (
               <div style={{ marginTop: "1rem", padding: "0.85rem 1rem", borderRadius: "10px", background: "rgba(239,68,68,0.14)", border: "1px solid rgba(239,68,68,0.4)", color: "#fecaca", fontSize: "0.9rem" }}>
                 <strong>Classification Error:</strong> {classificationError}
               </div>
             )}
             {prediction && (
-              <div style={{ marginTop: "1.25rem", padding: "1rem 1.15rem", borderRadius: "12px", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(163,230,53,0.35)" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
-                  <strong style={{ fontSize: "1.1rem", color: "#d9f99d" }}>{prediction.predicted_class.replaceAll("_", " ")}</strong>
-                  <span style={{ fontSize: "0.85rem", opacity: 0.9 }}>Score: {(prediction.confidence * 100).toFixed(1)}% · {prediction.model_name}</span>
-                </div>
-                <div style={{ marginTop: "0.6rem", display: "flex", gap: "0.5rem", flexWrap: "wrap", fontSize: "0.8rem", opacity: 0.85 }}>
-                  {prediction.top_predictions.map((item) => (
-                    <span key={item.class_name} style={{ padding: "0.2rem 0.55rem", borderRadius: "999px", background: "rgba(255,255,255,0.08)" }}>
-                      {item.class_name.replaceAll("_", " ")}: {(item.probability * 100).toFixed(1)}%
-                    </span>
-                  ))}
-                </div>
-                {recyclingInfo && (
-                  <div style={{ marginTop: "0.85rem", paddingTop: "0.75rem", borderTop: "1px solid rgba(255,255,255,0.12)", fontSize: "0.88rem", lineHeight: 1.5 }}>
-                    <p style={{ margin: "0 0 0.45rem 0" }}><strong>Recommended action:</strong> {recyclingInfo.recommended_recycling_method[0]}</p>
-                    <p style={{ margin: "0 0 0.45rem 0", display: "flex", alignItems: "flex-start", gap: "0.4rem", color: "#fde68a" }}>
-                      <ShieldAlert size={15} style={{ flexShrink: 0, marginTop: "3px" }} />
-                      <span><strong>Safety:</strong> {recyclingInfo.safe_handling_instructions[0]}</span>
-                    </p>
-                    <p style={{ margin: 0, opacity: 0.85 }}><strong>Disposal:</strong> {recyclingInfo.disposal_guidance}</p>
-                  </div>
-                )}
-              </div>
+              <PredictionResultCard
+                prediction={prediction}
+                recyclingInfo={recyclingInfo}
+              />
             )}
           </Reveal>
           <Reveal className="classification-visual" delay={.12}>
-            <div className="scan-frame" onClick={() => fileInputRef.current?.click()} style={{ cursor: "pointer" }} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") fileInputRef.current?.click(); }}>
-              <div className="scan-top"><span><span className="scan-led" /> VISUAL INPUT</span><span>EWV / 001</span></div>
+            <div
+              className={`scan-frame ${isDragOver ? "is-drag-over" : ""}`}
+              onClick={() => { if (inputMode === "upload") fileInputRef.current?.click(); }}
+              onDragOver={(e) => { if (inputMode === "upload") { e.preventDefault(); setIsDragOver(true); } }}
+              onDragLeave={() => setIsDragOver(false)}
+              onDrop={handleDrop}
+              style={{ cursor: inputMode === "upload" ? "pointer" : "default" }}
+              role={inputMode === "upload" ? "button" : undefined}
+              tabIndex={inputMode === "upload" ? 0 : undefined}
+              onKeyDown={(e) => { if (inputMode === "upload" && (e.key === "Enter" || e.key === " ")) fileInputRef.current?.click(); }}
+            >
+              <div className="scan-top"><span><span className="scan-led" /> {inputMode === "camera" ? "LIVE WEBCAM" : "VISUAL INPUT"}</span><span>EWV / 001</span></div>
               <div className="scan-device">
-                {previewUrl ? (
+                {inputMode === "camera" ? (
+                  cameraActive ? (
+                    <video
+                      ref={videoRef}
+                      autoPlay
+                      playsInline
+                      muted
+                      style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "10px" }}
+                    />
+                  ) : (
+                    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", gap: "0.5rem", opacity: 0.8 }}>
+                      <Camera size={36} />
+                      <span style={{ fontSize: "0.82rem" }}>Click &ldquo;Start Camera&rdquo; to preview</span>
+                    </div>
+                  )
+                ) : previewUrl ? (
                   <img src={previewUrl} alt="Uploaded e-waste preview" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "10px" }} />
                 ) : (
                   <><div className="scan-phone"><span className="phone-camera" /><span className="phone-glint" /><span className="recognition-box"><i /><i /><i /><i /></span></div><div className="scan-crosshair" /></>
                 )}
               </div>
               <div className="scan-data"><div><span className="micro-label">RECOGNITION PATH</span><strong>{prediction ? prediction.predicted_class.replaceAll("_", " ") : "Electronics"} <ArrowRight size={14} /> Next step</strong></div><span className="scan-bars"><i /><i /><i /><i /><i /><i /><i /><i /></span></div>
-              <div className="scan-foot"><span><Sparkles size={13} /> {isClassifying ? "ANALYZING..." : "CLICK TO UPLOAD IMAGE"}</span><span>01 — 03</span></div>
+              <div className="scan-foot"><span><Sparkles size={13} /> {isClassifying ? "ANALYZING..." : inputMode === "camera" ? (cameraActive ? (autoScan ? "AUTO SCANNING" : "CAMERA READY") : "CAMERA IDLE") : (isDragOver ? "DROP IMAGE TO CLASSIFY" : "DROP OR CLICK TO UPLOAD")}</span><span>01 — 03</span></div>
             </div>
             <span className="visual-caption">Softmax scores are model estimates, not calibrated guarantees.</span>
           </Reveal>
@@ -341,6 +535,8 @@ export default function Home() {
         </div>
       </section>
 
+      <KnowledgeHubSection />
+
       <section className="closing-section" id="analytics">
         <div className="closing-orbit" aria-hidden="true"><span /><span /><span /></div>
         <div className="section-wrap closing-wrap">
@@ -355,7 +551,7 @@ export default function Home() {
               </button>
             </div>
             {adminOpen && (
-              <div style={{ marginTop: "1.5rem", padding: "1.15rem", borderRadius: "12px", background: "rgba(0,0,0,0.35)", border: "1px solid rgba(255,255,255,0.16)", maxWidth: "680px" }}>
+              <div className="ewv-admin-panel">
                 <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                   <input
                     type="password"
@@ -370,19 +566,32 @@ export default function Home() {
                 </div>
                 {adminError && <p style={{ color: "#fecaca", marginTop: "0.65rem", fontSize: "0.85rem" }}>{adminError}</p>}
                 {adminData && (
-                  <div style={{ marginTop: "1rem", fontSize: "0.85rem", lineHeight: 1.5 }}>
-                    <p style={{ margin: "0 0 0.5rem 0" }}>
-                      <strong>Total Predictions:</strong> {adminData.summary.total_predictions} ·{" "}
-                      <strong>Top Class:</strong> {adminData.summary.most_frequent_category ?? "N/A"} ·{" "}
-                      <strong>Avg Latency:</strong> {adminData.summary.average_inference_time_ms} ms
-                    </p>
-                    <p style={{ margin: "0 0 0.5rem 0", opacity: 0.75 }}>{adminData.summary.note}</p>
+                  <div style={{ marginTop: "0.85rem", fontSize: "0.85rem", lineHeight: 1.5 }}>
+                    <div className="ewv-kpi-grid">
+                      <div className="ewv-kpi-card">
+                        <span>Total Predictions</span>
+                        <strong>{adminData.summary.total_predictions}</strong>
+                      </div>
+                      <div className="ewv-kpi-card">
+                        <span>Top Category</span>
+                        <strong>{adminData.summary.most_frequent_category?.replaceAll("_", " ") ?? "N/A"}</strong>
+                      </div>
+                      <div className="ewv-kpi-card">
+                        <span>Avg Score</span>
+                        <strong>{(adminData.summary.average_confidence * 100).toFixed(1)}%</strong>
+                      </div>
+                      <div className="ewv-kpi-card">
+                        <span>Avg Latency</span>
+                        <strong>{adminData.summary.average_inference_time_ms} ms</strong>
+                      </div>
+                    </div>
+                    <p style={{ margin: "0.75rem 0 0.5rem 0", opacity: 0.75, fontSize: "0.78rem" }}>{adminData.summary.note}</p>
                     {adminData.history.length > 0 && (
                       <div style={{ marginTop: "0.5rem" }}>
                         <strong>Recent Predictions:</strong>
                         <ul style={{ margin: "0.35rem 0 0 1rem", padding: 0 }}>
                           {adminData.history.map((h) => (
-                            <li key={h.id}>#{h.id} {h.predicted_class} ({(h.confidence * 100).toFixed(1)}%, {h.inference_time_ms} ms)</li>
+                            <li key={h.id}>#{h.id} {h.predicted_class.replaceAll("_", " ")} ({(h.confidence * 100).toFixed(1)}%, {h.inference_time_ms} ms)</li>
                           ))}
                         </ul>
                       </div>
@@ -397,7 +606,7 @@ export default function Home() {
       </section>
 
       <footer className="site-footer" id="about">
-        <div className="section-wrap footer-main"><div className="footer-brand"><Wordmark light /><p>See the waste. Understand the impact.<br />Transform the future.</p></div><div className="footer-links"><div><span className="micro-label">EXPLORE</span><a href="#home">Home</a><a href="#classification">Classification</a><a href="#analytics">Analytics</a></div><div id="knowledge"><span className="micro-label">DISCOVER</span><a href="#technology">Technology</a><a href="#problem">The challenge</a><a href="#about">About the project</a></div></div><a className="back-top" href="#home" aria-label="Back to top"><ArrowUpRight size={18} /></a></div>
+        <div className="section-wrap footer-main"><div className="footer-brand"><Wordmark light /><p>See the waste. Understand the impact.<br />Transform the future.</p></div><div className="footer-links"><div><span className="micro-label">EXPLORE</span><a href="#home">Home</a><a href="#classification">Classification</a><a href="#analytics">Analytics</a></div><div><span className="micro-label">DISCOVER</span><a href="#knowledge">Knowledge hub</a><a href="#technology">Technology</a><a href="#problem">The challenge</a></div></div><a className="back-top" href="#home" aria-label="Back to top"><ArrowUpRight size={18} /></a></div>
         <div className="section-wrap footer-bottom"><span>© 2026 E-WASTE VISION</span><span>INTELLIGENCE FOR A CIRCULAR FUTURE</span><span>FRONTEND PROJECT · IN DEVELOPMENT</span></div>
       </footer>
     </main>

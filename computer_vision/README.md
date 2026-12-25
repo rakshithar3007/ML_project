@@ -32,31 +32,40 @@ computer_vision/
 
 ## 3. Environment Setup (Windows PowerShell)
 
-Reuses `backend/.venv` (Python 3.11.9, PyTorch `2.16.0+cpu`, Torchvision `0.29.2+cpu`, OpenCV `5.1.0`, Ultralytics `8.4.255`, NumPy, Pillow):
+For GPU training on **NVIDIA RTX 2050 (4 GB VRAM)** without modifying `backend/.venv`, use the dedicated `computer_vision/.venv`:
 
 ```powershell
 cd "d:\ml frontend"
-.\backend\.venv\Scripts\Activate.ps1
+.\computer_vision\.venv\Scripts\Activate.ps1
 ```
 
-## 4. Running CV-1 Tools (Windows PowerShell)
+## 4. Running CV-1 & CV-2 Tools (Windows PowerShell)
 
 ```powershell
-# 1. Run dataset audit (saves reports/dataset_audit_report.json)
+# CV-1 / CV-1.5: Audit, convert polygons, and validate detection dataset
 python -m computer_vision.annotations.dataset_audit
-
-# 2. Validate YOLO annotations (saves reports/annotation_validation_report.json)
+python -m computer_vision.annotations.convert_polygons_to_boxes
 python -m computer_vision.annotations.validate_annotations
 
-# 3. Probe available webcams
-python -m computer_vision.camera.camera_capture --probe
+# CV-2: Train YOLOv8n (imgsz=640, epochs=30, batch=4, patience=8, CUDA if available)
+python -m computer_vision.training.train_yolov8
 
-# 4. Run local camera preview (press 'q' or ESC to exit)
-python -m computer_vision.camera.camera_capture --camera-index 0 --width 640 --height 480
+# CV-2: Evaluate on val and held-out test splits
+python -m computer_vision.evaluation.evaluate_yolov8
 
-# 5. Run CV-1 automated tests
+# CV-2: Run multi-object inference on an image (saves to computer_vision/runs/predictions/)
+python -m computer_vision.inference.detect_objects --image "path\to\image.jpg"
+
+# Run all CV-1, CV-1.5, and CV-2 tests
 pytest computer_vision/tests -v
 ```
+
+### Model Checkpoints & Reports
+
+- **Exported Best Checkpoint:** `computer_vision/models/yolov8n_ewaste_best.pt`
+- **Training Runs & Curves:** `computer_vision/runs/detect/yolov8n_ewaste_*/`
+- **Evaluation Reports:** `computer_vision/reports/yolov8n_evaluation_report.json`, `computer_vision/reports/yolov8n_per_class_metrics.csv`
+- **Troubleshooting:** If CUDA OOM occurs on 4 GB VRAM, `train_yolov8.py` automatically retries with `batch=2`. Use `--workers 0` on Windows to avoid multiprocessing DataLoader issues.
 
 ## 5. Known Limitations
 

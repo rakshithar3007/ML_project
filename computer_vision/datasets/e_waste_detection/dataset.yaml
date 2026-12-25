@@ -1,4 +1,4 @@
-path: .
+path: D:/ml frontend/computer_vision/datasets/e_waste_detection
 train: images/train
 val: images/val
 test: images/test
