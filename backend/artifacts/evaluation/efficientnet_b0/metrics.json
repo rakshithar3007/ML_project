@@ -1,0 +1,352 @@
+{
+  "num_test_samples": 323,
+  "num_classes": 12,
+  "overall_accuracy": 0.7585,
+  "macro_precision": 0.7666,
+  "macro_recall": 0.8072,
+  "macro_f1": 0.7772,
+  "weighted_precision": 0.7707,
+  "weighted_recall": 0.7585,
+  "weighted_f1": 0.7548,
+  "avg_inference_latency_ms": 94.993,
+  "total_parameters": 4022920,
+  "trainable_parameters": 4022920,
+  "checkpoint_size_mb": 15.75,
+  "per_class_metrics": [
+    {
+      "class_index": 0,
+      "class_name": "Battery_Waste",
+      "precision": 0.5517,
+      "recall": 0.7273,
+      "f1_score": 0.6275,
+      "support": 22
+    },
+    {
+      "class_index": 1,
+      "class_name": "Glass_Waste",
+      "precision": 0.9444,
+      "recall": 0.8947,
+      "f1_score": 0.9189,
+      "support": 19
+    },
+    {
+      "class_index": 2,
+      "class_name": "Keyboard",
+      "precision": 0.7037,
+      "recall": 1.0,
+      "f1_score": 0.8261,
+      "support": 19
+    },
+    {
+      "class_index": 3,
+      "class_name": "Light_Bulb",
+      "precision": 0.8571,
+      "recall": 0.8571,
+      "f1_score": 0.8571,
+      "support": 7
+    },
+    {
+      "class_index": 4,
+      "class_name": "Medical_Waste",
+      "precision": 0.8537,
+      "recall": 0.8333,
+      "f1_score": 0.8434,
+      "support": 42
+    },
+    {
+      "class_index": 5,
+      "class_name": "Metal_Waste",
+      "precision": 0.7333,
+      "recall": 0.5,
+      "f1_score": 0.5946,
+      "support": 44
+    },
+    {
+      "class_index": 6,
+      "class_name": "Mobile",
+      "precision": 0.6286,
+      "recall": 0.9565,
+      "f1_score": 0.7586,
+      "support": 23
+    },
+    {
+      "class_index": 7,
+      "class_name": "Mouse",
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1_score": 0.8889,
+      "support": 12
+    },
+    {
+      "class_index": 8,
+      "class_name": "Organic_Waste",
+      "precision": 0.6875,
+      "recall": 0.7333,
+      "f1_score": 0.7097,
+      "support": 15
+    },
+    {
+      "class_index": 9,
+      "class_name": "PCB",
+      "precision": 0.8621,
+      "recall": 0.8065,
+      "f1_score": 0.8333,
+      "support": 31
+    },
+    {
+      "class_index": 10,
+      "class_name": "Paper_Waste",
+      "precision": 0.7857,
+      "recall": 0.7333,
+      "f1_score": 0.7586,
+      "support": 30
+    },
+    {
+      "class_index": 11,
+      "class_name": "Plastic_Waste",
+      "precision": 0.7917,
+      "recall": 0.6441,
+      "f1_score": 0.7103,
+      "support": 59
+    }
+  ],
+  "confusion_matrix": [
+    [
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      17,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      19,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      5,
+      0,
+      0,
+      0,
+      35,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      3,
+      1,
+      0,
+      0,
+      1,
+      22,
+      3,
+      1,
+      2,
+      2,
+      2,
+      7
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      22,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      11,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      5,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      25,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      3,
+      2,
+      0,
+      0,
+      3,
+      0,
+      22,
+      0
+    ],
+    [
+      3,
+      0,
+      2,
+      1,
+      2,
+      4,
+      3,
+      1,
+      0,
+      2,
+      3,
+      38
+    ]
+  ],
+  "top_confused_pairs": [
+    {
+      "true_class": "Metal_Waste",
+      "predicted_class": "Plastic_Waste",
+      "count": 7
+    },
+    {
+      "true_class": "Battery_Waste",
+      "predicted_class": "Mobile",
+      "count": 6
+    },
+    {
+      "true_class": "Medical_Waste",
+      "predicted_class": "Battery_Waste",
+      "count": 5
+    },
+    {
+      "true_class": "PCB",
+      "predicted_class": "Keyboard",
+      "count": 5
+    },
+    {
+      "true_class": "Plastic_Waste",
+      "predicted_class": "Metal_Waste",
+      "count": 4
+    },
+    {
+      "true_class": "Metal_Waste",
+      "predicted_class": "Battery_Waste",
+      "count": 3
+    },
+    {
+      "true_class": "Metal_Waste",
+      "predicted_class": "Mobile",
+      "count": 3
+    },
+    {
+      "true_class": "Paper_Waste",
+      "predicted_class": "Medical_Waste",
+      "count": 3
+    },
+    {
+      "true_class": "Paper_Waste",
+      "predicted_class": "Organic_Waste",
+      "count": 3
+    },
+    {
+      "true_class": "Plastic_Waste",
+      "predicted_class": "Battery_Waste",
+      "count": 3
+    }
+  ],
+  "model_architecture": "efficientnet_b0",
+  "device_used": "cpu",
+  "checkpoint_path": "D:\\ml frontend\\backend\\models\\efficientnet_b0\\best_model.pth",
+  "robustness_check": {
+    "sample_count": 100,
+    "perturbations": {
+      "brightness_up_15pct": {
+        "accuracy": 0.78
+      },
+      "contrast_down_15pct": {
+        "accuracy": 0.76
+      },
+      "gaussian_blur_r1": {
+        "accuracy": 0.74
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "random_seed": 42,
+  "total_unique_valid_images": 2153,
+  "excluded_exact_duplicates": 0,
+  "cross_split_duplicate_leakage": 0,
+  "non_stratifiable_classes": [],
+  "counts": {
+    "train": 1507,
+    "val": 323,
+    "test": 323
+  },
+  "percentages": {
+    "train": 70.0,
+    "val": 15.0,
+    "test": 15.0
+  },
+  "per_class_counts": {
+    "Battery_Waste": {
+      "train": 104,
+      "val": 22,
+      "test": 22
+    },
+    "Glass_Waste": {
+      "train": 89,
+      "val": 19,
+      "test": 19
+    },
+    "Keyboard": {
+      "train": 88,
+      "val": 19,
+      "test": 19
+    },
+    "Light_Bulb": {
+      "train": 30,
+      "val": 6,
+      "test": 7
+    },
+    "Medical_Waste": {
+      "train": 197,
+      "val": 43,
+      "test": 42
+    },
+    "Metal_Waste": {
+      "train": 205,
+      "val": 44,
+      "test": 44
+    },
+    "Mobile": {
+      "train": 106,
+      "val": 22,
+      "test": 23
+    },
+    "Mouse": {
+      "train": 56,
+      "val": 12,
+      "test": 12
+    },
+    "Organic_Waste": {
+      "train": 70,
+      "val": 15,
+      "test": 15
+    },
+    "PCB": {
+      "train": 143,
+      "val": 31,
+      "test": 31
+    },
+    "Paper_Waste": {
+      "train": 140,
+      "val": 30,
+      "test": 30
+    },
+    "Plastic_Waste": {
+      "train": 279,
+      "val": 60,
+      "test": 59
+    }
+  }
+}

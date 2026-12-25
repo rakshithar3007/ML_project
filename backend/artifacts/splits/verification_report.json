@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": {
+    "class_mapping_consistent": true,
+    "all_manifest_paths_exist": true,
+    "all_class_labels_valid": true,
+    "no_invalid_images": true,
+    "no_cross_split_duplicates": true,
+    "split_percentages_correct": true,
+    "pytorch_tensor_loading": true,
+    "tensor_dimensions_correct": true,
+    "normalization_applied": true
+  },
+  "split_counts": {
+    "train": 1507,
+    "val": 323,
+    "test": 323
+  },
+  "split_percentages": {
+    "train": 70.0,
+    "val": 15.0,
+    "test": 15.0
+  },
+  "expected_tensor_shape": [
+    3,
+    224,
+    224
+  ],
+  "errors": []
+}

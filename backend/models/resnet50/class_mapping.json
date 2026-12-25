@@ -1,0 +1,31 @@
+{
+  "num_classes": 12,
+  "class_to_idx": {
+    "Battery_Waste": 0,
+    "Glass_Waste": 1,
+    "Keyboard": 2,
+    "Light_Bulb": 3,
+    "Medical_Waste": 4,
+    "Metal_Waste": 5,
+    "Mobile": 6,
+    "Mouse": 7,
+    "Organic_Waste": 8,
+    "PCB": 9,
+    "Paper_Waste": 10,
+    "Plastic_Waste": 11
+  },
+  "idx_to_class": {
+    "0": "Battery_Waste",
+    "1": "Glass_Waste",
+    "2": "Keyboard",
+    "3": "Light_Bulb",
+    "4": "Medical_Waste",
+    "5": "Metal_Waste",
+    "6": "Mobile",
+    "7": "Mouse",
+    "8": "Organic_Waste",
+    "9": "PCB",
+    "10": "Paper_Waste",
+    "11": "Plastic_Waste"
+  }
+}

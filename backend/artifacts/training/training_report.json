@@ -1,0 +1,30 @@
+{
+  "model_architecture": "efficientnet_b0",
+  "num_classes": 12,
+  "class_names": [
+    "Battery_Waste",
+    "Glass_Waste",
+    "Keyboard",
+    "Light_Bulb",
+    "Medical_Waste",
+    "Metal_Waste",
+    "Mobile",
+    "Mouse",
+    "Organic_Waste",
+    "PCB",
+    "Paper_Waste",
+    "Plastic_Waste"
+  ],
+  "train_image_count": 1507,
+  "val_image_count": 323,
+  "batch_size": 16,
+  "epochs_completed": 1,
+  "best_val_accuracy": 0.7337,
+  "best_val_loss": 1.0964,
+  "training_duration_sec": 0.03,
+  "device_used": "cpu",
+  "amp_enabled": false,
+  "imbalance_strategy": "class_weighted_cross_entropy_from_train_set",
+  "best_checkpoint_path": "D:\\ml frontend\\backend\\models\\efficientnet_b0\\best_model.pth",
+  "last_checkpoint_path": "D:\\ml frontend\\backend\\models\\efficientnet_b0\\last_checkpoint.pth"
+}

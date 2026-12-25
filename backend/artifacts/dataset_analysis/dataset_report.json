@@ -1,0 +1,84 @@
+{
+  "dataset_root": "D:\\ml frontend",
+  "dataset_format": "yolo",
+  "total_discovered_images": 2157,
+  "total_valid_images": 2153,
+  "total_invalid_or_unlabeled_images": 4,
+  "unsupported_files_count": 0,
+  "num_classes": 12,
+  "class_names": [
+    "Battery_Waste",
+    "Glass_Waste",
+    "Keyboard",
+    "Light_Bulb",
+    "Medical_Waste",
+    "Metal_Waste",
+    "Mobile",
+    "Mouse",
+    "Organic_Waste",
+    "PCB",
+    "Paper_Waste",
+    "Plastic_Waste"
+  ],
+  "empty_classes": [],
+  "class_distribution": {
+    "Battery_Waste": 148,
+    "Glass_Waste": 127,
+    "Keyboard": 126,
+    "Light_Bulb": 43,
+    "Medical_Waste": 282,
+    "Metal_Waste": 293,
+    "Mobile": 151,
+    "Mouse": 80,
+    "Organic_Waste": 100,
+    "PCB": 205,
+    "Paper_Waste": 200,
+    "Plastic_Waste": 398
+  },
+  "imbalance_analysis": {
+    "min_count": 43,
+    "max_count": 398,
+    "mean_count": 179.42,
+    "std_count": 97.67,
+    "imbalance_ratio": 9.26
+  },
+  "image_formats": {
+    "JPG": 2153
+  },
+  "dimensions": {
+    "width_min": 640,
+    "width_max": 640,
+    "width_mean": 640.0,
+    "height_min": 640,
+    "height_max": 640,
+    "height_mean": 640.0
+  },
+  "aspect_ratio": {
+    "min": 1.0,
+    "max": 1.0,
+    "mean": 1.0
+  },
+  "duplicates": {
+    "exact_duplicate_pairs": 0,
+    "near_duplicate_pairs": 1814,
+    "phash_threshold": 6
+  },
+  "invalid_images": [
+    {
+      "path": "D:\\ml frontend\\train\\images\\IMG_20250803_220115_jpg.rf.752b80e3ca8c19ac5627b0efa0bacaf9.jpg",
+      "error": "Empty YOLO label file (unlabeled image)"
+    },
+    {
+      "path": "D:\\ml frontend\\train\\images\\IMG_20250803_220115_jpg.rf.986aaba8691d3660da734c3014d6edd7.jpg",
+      "error": "Empty YOLO label file (unlabeled image)"
+    },
+    {
+      "path": "D:\\ml frontend\\train\\images\\IMG_20250803_220115_jpg.rf.cae25ab9e43a81a805b7febda26c6eff.jpg",
+      "error": "Empty YOLO label file (unlabeled image)"
+    },
+    {
+      "path": "D:\\ml frontend\\test\\images\\IMG_20250822_230556_jpg.rf.9c0a49df4ce0c6af2acfe7f392967e60.jpg",
+      "error": "Empty YOLO label file (unlabeled image)"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "dataset_root": "D:\\ml frontend\\computer_vision\\datasets\\e_waste_detection",
+  "total_images_checked": 2153,
+  "valid_bbox_lines": 2159,
+  "polygon_segmentation_lines": 0,
+  "missing_label_files_count": 0,
+  "empty_label_files_count": 0,
+  "corrupt_images_count": 0,
+  "cross_split_duplicate_images_count": 0,
+  "malformed_bbox_issues_count": 0,
+  "empty_label_files": [],
+  "sample_issues": [],
+  "is_pure_yolo_detect_ready": true
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "image_path": "D:\\ml frontend\\train\\images\\IMG_20250819_235951_1_jpg.rf.506960f993e62d4d9e69e10eb46ee6f5.jpg",
+    "ground_truth_class": "PCB",
+    "predicted_class": "PCB",
+    "confidence": 0.4187,
+    "correct": true,
+    "original_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\original\\correct_1_IMG_20250819_235951_1_jpg.rf.506_original.png",
+    "heatmap_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\heatmaps\\correct_1_IMG_20250819_235951_1_jpg.rf.506_heatmap.png",
+    "overlay_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\overlays\\correct_1_IMG_20250819_235951_1_jpg.rf.506_overlay.png"
+  },
+  {
+    "image_path": "D:\\ml frontend\\train\\images\\IMG_20250803_220022_jpg.rf.1b9bf10def62ebe2424913192f6033b6.jpg",
+    "ground_truth_class": "Mobile",
+    "predicted_class": "Mobile",
+    "confidence": 0.2368,
+    "correct": true,
+    "original_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\original\\correct_2_IMG_20250803_220022_jpg.rf.1b9bf_original.png",
+    "heatmap_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\heatmaps\\correct_2_IMG_20250803_220022_jpg.rf.1b9bf_heatmap.png",
+    "overlay_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\overlays\\correct_2_IMG_20250803_220022_jpg.rf.1b9bf_overlay.png"
+  },
+  {
+    "image_path": "D:\\ml frontend\\valid\\images\\IMG_20250803_215903_jpg.rf.f4d35f59677c39dc89f4ce0148aca47c.jpg",
+    "ground_truth_class": "Mouse",
+    "predicted_class": "Mouse",
+    "confidence": 0.3844,
+    "correct": true,
+    "original_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\original\\correct_3_IMG_20250803_215903_jpg.rf.f4d35_original.png",
+    "heatmap_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\heatmaps\\correct_3_IMG_20250803_215903_jpg.rf.f4d35_heatmap.png",
+    "overlay_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\overlays\\correct_3_IMG_20250803_215903_jpg.rf.f4d35_overlay.png"
+  },
+  {
+    "image_path": "D:\\ml frontend\\train\\images\\IMG_20250803_221013_1_jpg.rf.8d90a2080651170bda1eccdab5239c1b.jpg",
+    "ground_truth_class": "Plastic_Waste",
+    "predicted_class": "Medical_Waste",
+    "confidence": 0.1338,
+    "correct": false,
+    "original_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\original\\incorrect_1_IMG_20250803_221013_1_jpg.rf.8d9_original.png",
+    "heatmap_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\heatmaps\\incorrect_1_IMG_20250803_221013_1_jpg.rf.8d9_heatmap.png",
+    "overlay_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\overlays\\incorrect_1_IMG_20250803_221013_1_jpg.rf.8d9_overlay.png"
+  },
+  {
+    "image_path": "D:\\ml frontend\\train\\images\\IMG_20250819_235957_jpg.rf.633a6accb649850c5f9f815dd2daf693.jpg",
+    "ground_truth_class": "PCB",
+    "predicted_class": "Keyboard",
+    "confidence": 0.4203,
+    "correct": false,
+    "original_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\original\\incorrect_2_IMG_20250819_235957_jpg.rf.633a6_original.png",
+    "heatmap_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\heatmaps\\incorrect_2_IMG_20250819_235957_jpg.rf.633a6_heatmap.png",
+    "overlay_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\overlays\\incorrect_2_IMG_20250819_235957_jpg.rf.633a6_overlay.png"
+  },
+  {
+    "image_path": "D:\\ml frontend\\valid\\images\\IMG_20250805_204236_jpg.rf.c0e12156dabeb55d93178bcb1ffeca91.jpg",
+    "ground_truth_class": "Metal_Waste",
+    "predicted_class": "Plastic_Waste",
+    "confidence": 0.2378,
+    "correct": false,
+    "original_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\original\\incorrect_3_IMG_20250805_204236_jpg.rf.c0e12_original.png",
+    "heatmap_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\heatmaps\\incorrect_3_IMG_20250805_204236_jpg.rf.c0e12_heatmap.png",
+    "overlay_output": "D:\\ml frontend\\backend\\artifacts\\evaluation\\gradcam\\overlays\\incorrect_3_IMG_20250805_204236_jpg.rf.c0e12_overlay.png"
+  }
+]

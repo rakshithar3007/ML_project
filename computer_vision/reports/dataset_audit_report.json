@@ -1,0 +1,71 @@
+{
+  "dataset_root": "D:\\ml frontend",
+  "total_images": 2157,
+  "corrupt_images_count": 0,
+  "exact_duplicate_count": 0,
+  "num_classes": 12,
+  "class_names": [
+    "Battery_Waste",
+    "Glass_Waste",
+    "Keyboard",
+    "Light_Bulb",
+    "Medical_Waste",
+    "Metal_Waste",
+    "Mobile",
+    "Mouse",
+    "Organic_Waste",
+    "PCB",
+    "Paper_Waste",
+    "Plastic_Waste"
+  ],
+  "class_object_counts": {
+    "Battery_Waste": 154,
+    "Glass_Waste": 127,
+    "Keyboard": 126,
+    "Light_Bulb": 43,
+    "Medical_Waste": 282,
+    "Metal_Waste": 293,
+    "Mobile": 151,
+    "Mouse": 80,
+    "Organic_Waste": 100,
+    "PCB": 205,
+    "Paper_Waste": 200,
+    "Plastic_Waste": 398
+  },
+  "image_formats": {
+    "JPEG": 2157
+  },
+  "image_dimensions": {
+    "640x640": 2157
+  },
+  "annotation_audit": {
+    "annotation_type": "mixed_yolo_bbox_and_polygon_segmentation",
+    "has_bounding_boxes": true,
+    "bbox_annotation_lines": 752,
+    "polygon_segmentation_lines": 1407,
+    "empty_label_files": 4,
+    "missing_label_files": 0,
+    "multi_object_images": 6,
+    "ready_for_yolo_detect_without_conversion": false
+  },
+  "splits": {
+    "train": {
+      "images": 1500,
+      "bbox_annotations": 516,
+      "polygon_annotations": 987,
+      "empty_labels": 3
+    },
+    "valid": {
+      "images": 330,
+      "bbox_annotations": 117,
+      "polygon_annotations": 213,
+      "empty_labels": 0
+    },
+    "test": {
+      "images": 327,
+      "bbox_annotations": 119,
+      "polygon_annotations": 207,
+      "empty_labels": 1
+    }
+  }
+}

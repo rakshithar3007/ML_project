@@ -1,0 +1,37 @@
+{
+  "total_items_requiring_review": 4,
+  "items": [
+    {
+      "split": "train",
+      "image_path": "D:\\ml frontend\\train\\images\\IMG_20250803_220115_jpg.rf.752b80e3ca8c19ac5627b0efa0bacaf9.jpg",
+      "label_path": "D:\\ml frontend\\train\\labels\\IMG_20250803_220115_jpg.rf.752b80e3ca8c19ac5627b0efa0bacaf9.txt",
+      "classification": "missing_annotations",
+      "observation": "Image depicts a mobile phone on a green background; label file is empty across 3 augmented variants in train.",
+      "action": "Excluded from detection dataset; requires manual bounding-box annotation before inclusion."
+    },
+    {
+      "split": "train",
+      "image_path": "D:\\ml frontend\\train\\images\\IMG_20250803_220115_jpg.rf.986aaba8691d3660da734c3014d6edd7.jpg",
+      "label_path": "D:\\ml frontend\\train\\labels\\IMG_20250803_220115_jpg.rf.986aaba8691d3660da734c3014d6edd7.txt",
+      "classification": "missing_annotations",
+      "observation": "Image depicts a mobile phone on a green background; label file is empty across 3 augmented variants in train.",
+      "action": "Excluded from detection dataset; requires manual bounding-box annotation before inclusion."
+    },
+    {
+      "split": "train",
+      "image_path": "D:\\ml frontend\\train\\images\\IMG_20250803_220115_jpg.rf.cae25ab9e43a81a805b7febda26c6eff.jpg",
+      "label_path": "D:\\ml frontend\\train\\labels\\IMG_20250803_220115_jpg.rf.cae25ab9e43a81a805b7febda26c6eff.txt",
+      "classification": "missing_annotations",
+      "observation": "Image depicts a mobile phone on a green background; label file is empty across 3 augmented variants in train.",
+      "action": "Excluded from detection dataset; requires manual bounding-box annotation before inclusion."
+    },
+    {
+      "split": "test",
+      "image_path": "D:\\ml frontend\\test\\images\\IMG_20250822_230556_jpg.rf.9c0a49df4ce0c6af2acfe7f392967e60.jpg",
+      "label_path": "D:\\ml frontend\\test\\labels\\IMG_20250822_230556_jpg.rf.9c0a49df4ce0c6af2acfe7f392967e60.txt",
+      "classification": "uncertain_requiring_manual_review",
+      "observation": "Image depicts white cloth/gauze-like material on a green background in test; label file is empty.",
+      "action": "Excluded from detection dataset; requires manual label verification."
+    }
+  ]
+}

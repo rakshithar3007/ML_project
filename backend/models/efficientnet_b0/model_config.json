@@ -1,0 +1,37 @@
+{
+  "model_architecture": "efficientnet_b0",
+  "num_classes": 12,
+  "image_size": 224,
+  "pretrained": true,
+  "imbalance_strategy": "class_weighted_cross_entropy_from_train_set",
+  "class_weights": [
+    0.856,
+    1.0002,
+    1.0116,
+    2.9674,
+    0.4519,
+    0.4342,
+    0.8398,
+    1.5897,
+    1.2717,
+    0.6225,
+    0.6359,
+    0.3191
+  ],
+  "training_config": {
+    "batch_size": 16,
+    "stage_a_epochs": 1,
+    "stage_a_lr": 0.001,
+    "stage_b_epochs": 0,
+    "stage_b_backbone_lr": 0.0001,
+    "stage_b_head_lr": 0.0005,
+    "early_stopping_patience": 5,
+    "weight_decay": 0.0001,
+    "dropout_p": 0.2,
+    "use_class_weights": true,
+    "random_seed": 42,
+    "image_size": 224,
+    "num_workers": 0,
+    "device": "auto"
+  }
+}

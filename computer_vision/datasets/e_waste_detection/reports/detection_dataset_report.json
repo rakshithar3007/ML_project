@@ -1,0 +1,67 @@
+{
+  "num_classes": 12,
+  "class_mapping": {
+    "0": "Battery_Waste",
+    "1": "Glass_Waste",
+    "2": "Keyboard",
+    "3": "Light_Bulb",
+    "4": "Medical_Waste",
+    "5": "Metal_Waste",
+    "6": "Mobile",
+    "7": "Mouse",
+    "8": "Organic_Waste",
+    "9": "PCB",
+    "10": "Paper_Waste",
+    "11": "Plastic_Waste"
+  },
+  "class_domain_grouping": {
+    "electronic_waste": [
+      "Battery_Waste",
+      "Keyboard",
+      "Light_Bulb",
+      "Mobile",
+      "Mouse",
+      "PCB"
+    ],
+    "general_recyclable_materials": [
+      "Glass_Waste",
+      "Metal_Waste",
+      "Paper_Waste",
+      "Plastic_Waste"
+    ],
+    "other_waste": [
+      "Medical_Waste",
+      "Organic_Waste"
+    ]
+  },
+  "splits": {
+    "train": {
+      "images": 1497,
+      "boxes": 1503
+    },
+    "val": {
+      "images": 330,
+      "boxes": 330
+    },
+    "test": {
+      "images": 326,
+      "boxes": 326
+    }
+  },
+  "class_box_counts": {
+    "Battery_Waste": 154,
+    "Glass_Waste": 127,
+    "Keyboard": 126,
+    "Light_Bulb": 43,
+    "Medical_Waste": 282,
+    "Metal_Waste": 293,
+    "Mobile": 151,
+    "Mouse": 80,
+    "Organic_Waste": 100,
+    "PCB": 205,
+    "Paper_Waste": 200,
+    "Plastic_Waste": 398
+  },
+  "multi_object_images_count": 6,
+  "multi_object_limitation_assessment": "Only 6 images contain multiple objects (all in train; 0 in val/test). For realistic conveyor/bin sorting simulation with overlapping e-waste items, additional multi-object cluttered scenes should be captured and manually annotated in CVAT/Roboflow."
+}

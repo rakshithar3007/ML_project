@@ -1,0 +1,13 @@
+class_index,class_name,image_count,percentage
+0,Battery_Waste,148,6.87
+1,Glass_Waste,127,5.9
+2,Keyboard,126,5.85
+3,Light_Bulb,43,2.0
+4,Medical_Waste,282,13.1
+5,Metal_Waste,293,13.61
+6,Mobile,151,7.01
+7,Mouse,80,3.72
+8,Organic_Waste,100,4.64
+9,PCB,205,9.52
+10,Paper_Waste,200,9.29
+11,Plastic_Waste,398,18.49

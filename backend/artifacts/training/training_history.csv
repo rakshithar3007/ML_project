@@ -1,0 +1,2 @@
+epoch,stage,train_loss,val_loss,train_accuracy,val_accuracy,learning_rate,epoch_duration_sec
+1,stage_a,1.7078,1.0964,0.5534,0.7337,0.001,2916.11

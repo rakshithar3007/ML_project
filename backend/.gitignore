@@ -1,0 +1,34 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.local
+
+# Trained model weights (keep directory via .gitkeep)
+models/*.pth
+models/*.pt
+models/*.onnx
+!models/.gitkeep
+
+# Large generated image copies (manifests & reports are lightweight)
+artifacts/split_images/
+
+# SQLite database files
+data/*.db
+data/*.db-*
+data/*.sqlite*
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

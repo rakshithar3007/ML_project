@@ -1,0 +1,481 @@
+{
+  "Battery_Waste": {
+    "class_name": "Battery_Waste",
+    "display_name": "Battery Waste",
+    "category_description": "Discarded primary or rechargeable batteries, including lithium-ion, nickel-metal hydride, alkaline, and lead-acid cells.",
+    "common_examples": [
+      "Used smartphone or laptop lithium-ion batteries",
+      "AA/AAA alkaline or rechargeable cells",
+      "Power bank cells and button-cell batteries"
+    ],
+    "potentially_recoverable_materials": [
+      "Depending on battery chemistry, authorized recyclers may recover lithium, cobalt, nickel, manganese, copper, aluminium, or lead.",
+      "Steel or plastic outer casings depending on cell construction."
+    ],
+    "reusable_components": [
+      "Used or damaged batteries should not be reused by ordinary users; only certified industrial refurbishers may evaluate intact packs for secondary applications."
+    ],
+    "recommended_recycling_method": [
+      "Deliver spent or damaged batteries to an authorized e-waste or battery collection center.",
+      "Tape exposed metal terminals with non-conductive tape before transport to prevent short circuits."
+    ],
+    "safe_handling_instructions": [
+      "Do not dismantle, open, puncture, crush, or heat batteries.",
+      "Keep batteries away from metal objects (coins, keys) to avoid short-circuiting.",
+      "If a battery is swollen, leaking, smoking, or unusually hot, do not touch it with bare hands; if safe to do so, move it away from flammable materials to a well-ventilated non-combustible area and contact local emergency or authorized hazardous-waste handling services."
+    ],
+    "environmental_concerns": [
+      "Improper disposal can cause fires in waste collection vehicles or landfills and leach heavy metals and corrosive electrolytes into soil and groundwater."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not burn batteries.",
+      "Do not dump batteries in ordinary household trash, soil, drains, or water bodies.",
+      "Do not puncture, crush, or attempt home chemical extraction."
+    ],
+    "disposal_guidance": "General guidance: use dedicated battery drop-off bins or authorized e-waste recyclers. In India, follow CPCB/MoEFCC Battery Waste Management and E-Waste rules by handing over to registered producers or authorized collection centers; check local municipal rules in other jurisdictions.",
+    "source_references": [
+      {
+        "title": "CPCB India - E-Waste Management Portal",
+        "url": "https://eprewastecpcb.in"
+      },
+      {
+        "title": "US EPA - Electronics Donation and Recycling",
+        "url": "https://www.epa.gov/recycle/electronics-donation-and-recycling"
+      }
+    ]
+  },
+  "Glass_Waste": {
+    "class_name": "Glass_Waste",
+    "display_name": "Glass Waste",
+    "category_description": "Discarded glass items or glass components, which may include container glass or display/CRT glass depending on source.",
+    "common_examples": [
+      "Broken glass bottles or jars",
+      "Display cover glass or glass panels",
+      "Non-electronic glass packaging"
+    ],
+    "potentially_recoverable_materials": [
+      "Depending on glass type, clean soda-lime glass cullet can be remelted into new glass products; display or leaded glass requires specialized e-waste processing."
+    ],
+    "reusable_components": [
+      "Intact glass containers may be sanitized and reused where appropriate; broken or electronic display glass is not suitable for direct reuse."
+    ],
+    "recommended_recycling_method": [
+      "Separate clean container glass from electronic display glass.",
+      "Send electronic display glass to authorized e-waste recyclers and clean container glass to municipal glass recycling streams."
+    ],
+    "safe_handling_instructions": [
+      "Wear puncture-resistant gloves when handling broken glass.",
+      "Wrap sharp edges in thick paper or cardboard and label clearly before disposal.",
+      "Do not attempt to crush CRT or display glass due to potential hazardous coatings."
+    ],
+    "environmental_concerns": [
+      "Glass does not biodegrade in landfills, and certain electronic display glasses may contain lead or phosphor coatings."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not burn or dump broken glass in open soil or waterways.",
+      "Do not mix broken display glass with ordinary food-grade glass recycling."
+    ],
+    "disposal_guidance": "General guidance: place clean container glass in designated glass recycling bins and route electronic screen glass through authorized e-waste collectors according to local municipal or CPCB guidelines.",
+    "source_references": [
+      {
+        "title": "US EPA - Electronics Donation and Recycling",
+        "url": "https://www.epa.gov/recycle/electronics-donation-and-recycling"
+      }
+    ]
+  },
+  "Keyboard": {
+    "class_name": "Keyboard",
+    "display_name": "Keyboard",
+    "category_description": "Discarded wired or wireless computer keyboards and input peripherals.",
+    "common_examples": [
+      "USB or PS/2 desktop keyboards",
+      "Wireless Bluetooth keyboards",
+      "Mechanical or membrane keyboards"
+    ],
+    "potentially_recoverable_materials": [
+      "Depending on the model, may contain ABS/PBT plastics, copper wiring, aluminium backplates, and small internal circuit boards."
+    ],
+    "reusable_components": [
+      "Functional keyboards or intact keycaps and switches may be reused only after cleaning and technical inspection."
+    ],
+    "recommended_recycling_method": [
+      "Donate working keyboards to schools or community centers, or hand over non-working units to an authorized e-waste collection center."
+    ],
+    "safe_handling_instructions": [
+      "If the keyboard is wireless, check for removable or built-in batteries and handle battery compartments carefully without puncturing cells.",
+      "Coil cables neatly and avoid cutting or stripping wires."
+    ],
+    "environmental_concerns": [
+      "Plastics and internal circuit boards persist in landfills and may contain flame retardants or trace heavy metals."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not burn plastic casings or cables.",
+      "Do not dispose of keyboards in ordinary household waste, soil, or drains."
+    ],
+    "disposal_guidance": "General guidance: route non-functional keyboards to authorized e-waste drop-off points (such as CPCB-registered recyclers in India or certified electronics recyclers locally).",
+    "source_references": [
+      {
+        "title": "CPCB India - E-Waste Management Rules & Guidelines",
+        "url": "http://cpcb.nic.in/e-waste/"
+      },
+      {
+        "title": "US EPA - Electronics Donation and Recycling",
+        "url": "https://www.epa.gov/recycle/electronics-donation-and-recycling"
+      }
+    ]
+  },
+  "Light_Bulb": {
+    "class_name": "Light_Bulb",
+    "display_name": "Light Bulb",
+    "category_description": "Discarded lighting lamps including LED bulbs, compact fluorescent lamps (CFLs), and incandescent bulbs.",
+    "common_examples": [
+      "LED household bulbs",
+      "Compact fluorescent lamps (CFLs)",
+      "Halogen or incandescent bulbs"
+    ],
+    "potentially_recoverable_materials": [
+      "Depending on lamp type, may contain glass, aluminium or brass bases, small LED driver PCBs, and phosphor powders (CFLs may contain trace mercury)."
+    ],
+    "reusable_components": [
+      "Burned-out or broken bulbs have no user-reusable components."
+    ],
+    "recommended_recycling_method": [
+      "Place intact bulbs in protective packaging and drop them off at an authorized e-waste or hazardous-lighting collection point."
+    ],
+    "safe_handling_instructions": [
+      "Handle carefully to avoid glass breakage.",
+      "Do not dismantle bulbs or touch exposed internal driver circuitry.",
+      "If a CFL bulb breaks, ventilate the room, avoid vacuuming initially if mercury is suspected, and follow local hazardous-waste cleanup guidance."
+    ],
+    "environmental_concerns": [
+      "Fluorescent lamps (CFLs) contain mercury, which can contaminate air, soil, and water if broken or landfilled."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not burn light bulbs.",
+      "Do not crush or dump bulbs into household trash, drains, or soil."
+    ],
+    "disposal_guidance": "General guidance: keep bulbs intact and use specialized lighting or e-waste take-back programs in accordance with CPCB or local municipal hazardous-waste regulations.",
+    "source_references": [
+      {
+        "title": "CPCB India - E-Waste Management Portal",
+        "url": "https://eprewastecpcb.in"
+      },
+      {
+        "title": "US EPA - Electronics Donation and Recycling",
+        "url": "https://www.epa.gov/recycle/electronics-donation-and-recycling"
+      }
+    ]
+  },
+  "Medical_Waste": {
+    "class_name": "Medical_Waste",
+    "display_name": "Medical Waste",
+    "category_description": "Discarded healthcare, clinical, or biomedical items (not standard consumer e-waste).",
+    "common_examples": [
+      "Used syringes, gloves, or masks",
+      "Contaminated dressings or clinical disposables",
+      "Single-use diagnostic or medical consumables"
+    ],
+    "potentially_recoverable_materials": [
+      "Standard biomedical waste is typically treated for safe disposal rather than consumer material recovery; only specialized, decontaminated non-infectious streams are processed by authorized facilities."
+    ],
+    "reusable_components": [
+      "Single-use medical items must never be reused."
+    ],
+    "recommended_recycling_method": [
+      "Segregate immediately from e-waste and household waste and route through authorized biomedical waste treatment facilities."
+    ],
+    "safe_handling_instructions": [
+      "Do not touch potentially contaminated items with bare hands; use protective gloves.",
+      "Do not mix medical waste with e-waste or ordinary recyclables.",
+      "Place sharps in puncture-proof, labeled containers per local health authority rules."
+    ],
+    "environmental_concerns": [
+      "Improper disposal poses biohazard, infection, and groundwater contamination risks."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not burn medical waste in open air.",
+      "Do not dump into household bins, drains, rivers, or soil."
+    ],
+    "disposal_guidance": "General guidance: medical waste is regulated separately from e-waste. Follow local municipal health department or biomedical waste management rules for authorized collection.",
+    "source_references": [
+      {
+        "title": "CPCB India - Official Environmental Guidelines",
+        "url": "https://cpcb.gov.in"
+      }
+    ]
+  },
+  "Metal_Waste": {
+    "class_name": "Metal_Waste",
+    "display_name": "Metal Waste",
+    "category_description": "Discarded ferrous or non-ferrous metal scrap, casings, or metallic hardware.",
+    "common_examples": [
+      "Aluminium cans or metal sheets",
+      "Steel brackets, screws, or device chassis",
+      "Copper or brass hardware"
+    ],
+    "potentially_recoverable_materials": [
+      "Depending on the item, may yield recyclable steel, iron, aluminium, copper, or brass."
+    ],
+    "reusable_components": [
+      "Undamaged structural hardware may be reused only after inspection for rust, sharp edges, or chemical contamination."
+    ],
+    "recommended_recycling_method": [
+      "Separate clean scrap metal from attached electronic circuits or batteries, then send to an authorized scrap metal or e-waste recycler."
+    ],
+    "safe_handling_instructions": [
+      "Wear work gloves when handling sharp metal edges.",
+      "If metal is part of an electronic appliance, do not cut into sealed compressors, capacitors, or batteries."
+    ],
+    "environmental_concerns": [
+      "Mining virgin metals is energy-intensive; unrecycled metal scrap can leach rust or industrial coatings into soil and waterways."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not burn painted or coated metals.",
+      "Do not dump metal scrap in rivers, drains, or open soil."
+    ],
+    "disposal_guidance": "General guidance: deliver clean scrap metal to authorized scrap dealers or municipal metal recycling centers; route electronic-attached metal housings through e-waste recyclers.",
+    "source_references": [
+      {
+        "title": "CPCB India - E-Waste Management Rules & Guidelines",
+        "url": "http://cpcb.nic.in/e-waste/"
+      }
+    ]
+  },
+  "Mobile": {
+    "class_name": "Mobile",
+    "display_name": "Mobile Phone",
+    "category_description": "Discarded or damaged smartphones, feature phones, and handheld mobile communication devices.",
+    "common_examples": [
+      "Old or cracked smartphones",
+      "Non-functional feature phones",
+      "Damaged mobile handsets"
+    ],
+    "potentially_recoverable_materials": [
+      "Depending on the device, authorized recyclers may recover copper, aluminium, tin, and trace precious metals such as gold, silver, and palladium from internal boards."
+    ],
+    "reusable_components": [
+      "Working handsets may be refurbished or donated after wiping personal data; internal displays or modules require professional inspection before reuse."
+    ],
+    "recommended_recycling_method": [
+      "Back up and factory-reset personal data if the phone powers on safely, then hand over to an authorized e-waste recycler or manufacturer take-back program."
+    ],
+    "safe_handling_instructions": [
+      "Do not dismantle the phone or attempt to pry out glued lithium-ion batteries yourself.",
+      "Keep damaged or cracked phones away from heat and moisture.",
+      "If the battery inside is swollen, leaking, or hot, stop using the device, keep it away from combustibles, and contact an authorized e-waste or hazardous handling service."
+    ],
+    "environmental_concerns": [
+      "Improper disposal can release toxic heavy metals and pose lithium-ion battery fire hazards."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not burn mobile devices.",
+      "Do not throw phones into household trash, soil, or water.",
+      "Do not attempt home acid or chemical extraction of metals."
+    ],
+    "disposal_guidance": "General guidance: use manufacturer trade-in/take-back schemes or CPCB-authorized e-waste collection centers (or local certified e-waste drop-off locations).",
+    "source_references": [
+      {
+        "title": "CPCB India - E-Waste Management Portal",
+        "url": "https://eprewastecpcb.in"
+      },
+      {
+        "title": "US EPA - Electronics Donation and Recycling",
+        "url": "https://www.epa.gov/recycle/electronics-donation-and-recycling"
+      }
+    ]
+  },
+  "Mouse": {
+    "class_name": "Mouse",
+    "display_name": "Computer Mouse",
+    "category_description": "Discarded wired or wireless optical/laser computer mice.",
+    "common_examples": [
+      "USB wired office mice",
+      "Wireless RF or Bluetooth mice",
+      "Gaming mice"
+    ],
+    "potentially_recoverable_materials": [
+      "Depending on the model, may contain ABS plastics, copper cable wiring, and a small printed circuit board."
+    ],
+    "reusable_components": [
+      "Functional mice may be donated or reused after cleaning and testing."
+    ],
+    "recommended_recycling_method": [
+      "Remove standard AA/AAA batteries if present for separate battery recycling, and deliver the mouse to an authorized e-waste collection center."
+    ],
+    "safe_handling_instructions": [
+      "Do not dismantle sealed rechargeable wireless mice.",
+      "Keep intact until handover to an authorized collector."
+    ],
+    "environmental_concerns": [
+      "Plastic shells and internal solder/electronics contribute to persistent e-waste pollution if landfilled."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not burn plastic casings or cables.",
+      "Do not dispose of in ordinary household waste or water."
+    ],
+    "disposal_guidance": "General guidance: drop off at authorized e-waste recycling bins or municipal electronics collection events.",
+    "source_references": [
+      {
+        "title": "CPCB India - E-Waste Management Rules & Guidelines",
+        "url": "http://cpcb.nic.in/e-waste/"
+      },
+      {
+        "title": "US EPA - Electronics Donation and Recycling",
+        "url": "https://www.epa.gov/recycle/electronics-donation-and-recycling"
+      }
+    ]
+  },
+  "Organic_Waste": {
+    "class_name": "Organic_Waste",
+    "display_name": "Organic Waste",
+    "category_description": "Biodegradable food scraps, yard trimmings, and compostable plant matter (not e-waste).",
+    "common_examples": [
+      "Fruit and vegetable peels",
+      "Food leftovers and coffee grounds",
+      "Leaves and garden trimmings"
+    ],
+    "potentially_recoverable_materials": [
+      "Compostable organic matter can be converted into nutrient-rich compost or biogas via anaerobic digestion."
+    ],
+    "reusable_components": [
+      "Finished compost can be used as a soil conditioner after proper decomposition."
+    ],
+    "recommended_recycling_method": [
+      "Compost at home or place in municipal wet/organic waste collection bins."
+    ],
+    "safe_handling_instructions": [
+      "Keep organic waste separate from e-waste, batteries, plastics, and medical waste.",
+      "Store in covered bins to prevent pests and odors."
+    ],
+    "environmental_concerns": [
+      "Landfilling organic waste generates methane, a potent greenhouse gas, whereas composting reduces emissions."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not mix organic waste with electronic waste or hazardous chemicals.",
+      "Do not dump food waste into storm drains or rivers."
+    ],
+    "disposal_guidance": "General guidance: use municipal wet-waste collection or home composting systems according to local solid waste management rules.",
+    "source_references": [
+      {
+        "title": "CPCB India - Official Environmental Guidelines",
+        "url": "https://cpcb.gov.in"
+      }
+    ]
+  },
+  "PCB": {
+    "class_name": "PCB",
+    "display_name": "Printed Circuit Board (PCB)",
+    "category_description": "Bare or populated electronic circuit boards from computers, phones, or appliances.",
+    "common_examples": [
+      "Computer motherboards and graphics cards",
+      "Smartphone logic boards",
+      "Power supply or appliance control boards"
+    ],
+    "potentially_recoverable_materials": [
+      "Depending on board grade and age, authorized smelters may recover copper, tin, aluminium, and trace precious metals (gold, silver, palladium)."
+    ],
+    "reusable_components": [
+      "Discrete ICs, capacitors, or connectors must never be assumed safe for reuse without professional electrical testing and desoldering in ventilated industrial settings."
+    ],
+    "recommended_recycling_method": [
+      "Hand over intact PCBs to CPCB-authorized or certified e-waste recyclers equipped for controlled smelting and pollution abatement."
+    ],
+    "safe_handling_instructions": [
+      "Wash hands after handling bare circuit boards.",
+      "Do not desolder components over open flames or in unventilated spaces.",
+      "Check for attached coin-cell batteries or large capacitors and do not puncture or short-circuit them."
+    ],
+    "environmental_concerns": [
+      "PCBs may contain lead-based solder, brominated flame retardants, and heavy metals that cause severe soil, air, and water contamination if burned or acid-leached informally."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not burn PCBs.",
+      "Do not attempt home acid-bath or chemical extraction of gold or copper.",
+      "Do not dump PCBs in soil, drains, rivers, or household waste."
+    ],
+    "disposal_guidance": "General guidance: PCBs require professional industrial recycling. In India, route exclusively through CPCB-authorized e-waste dismantlers/recyclers.",
+    "source_references": [
+      {
+        "title": "CPCB India - E-Waste Management Portal",
+        "url": "https://eprewastecpcb.in"
+      },
+      {
+        "title": "US EPA - Electronics Donation and Recycling",
+        "url": "https://www.epa.gov/recycle/electronics-donation-and-recycling"
+      }
+    ]
+  },
+  "Paper_Waste": {
+    "class_name": "Paper_Waste",
+    "display_name": "Paper Waste",
+    "category_description": "Clean paper, cardboard packaging, and printed paper products (non-electronic dry waste).",
+    "common_examples": [
+      "Cardboard shipping boxes",
+      "Office paper and newspapers",
+      "Paperboard product manuals or packaging"
+    ],
+    "potentially_recoverable_materials": [
+      "Clean, dry cellulose fibers can be repulped into recycled paper and cardboard products."
+    ],
+    "reusable_components": [
+      "Intact cardboard boxes can be reused for storage or shipping."
+    ],
+    "recommended_recycling_method": [
+      "Keep dry and uncontaminated, flatten cardboard, and place in municipal dry/paper recycling streams."
+    ],
+    "safe_handling_instructions": [
+      "Keep paper dry and separate from wet organic waste, oils, or leaking batteries."
+    ],
+    "environmental_concerns": [
+      "Recycling paper reduces deforestation and landfill methane emissions."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not burn paper waste.",
+      "Do not mix soiled or wet paper with clean paper recycling."
+    ],
+    "disposal_guidance": "General guidance: place clean paper and cardboard in designated dry recycling bins per local municipal waste segregation rules.",
+    "source_references": [
+      {
+        "title": "CPCB India - Official Environmental Guidelines",
+        "url": "https://cpcb.gov.in"
+      }
+    ]
+  },
+  "Plastic_Waste": {
+    "class_name": "Plastic_Waste",
+    "display_name": "Plastic Waste",
+    "category_description": "Discarded plastic packaging, containers, or non-electronic plastic casings.",
+    "common_examples": [
+      "PET bottles and HDPE containers",
+      "Plastic packaging films and trays",
+      "Broken plastic housings"
+    ],
+    "potentially_recoverable_materials": [
+      "Depending on resin type (e.g., PET, HDPE, PP, ABS), clean sorted plastics may be mechanically recycled into pellets."
+    ],
+    "reusable_components": [
+      "Intact food-grade containers may be reused if undamaged; e-waste plastics (which may contain flame retardants) must not be reused for food or household items."
+    ],
+    "recommended_recycling_method": [
+      "Rinse clean packaging plastics and place in dry recycling; route flame-retardant electronic plastic housings through authorized e-waste recyclers."
+    ],
+    "safe_handling_instructions": [
+      "Keep plastics away from heat sources and open flames.",
+      "Separate electronic casings from clean household packaging plastics."
+    ],
+    "environmental_concerns": [
+      "Unrecycled plastics persist for centuries, fragment into microplastics, and release toxic dioxins if burned."
+    ],
+    "items_or_actions_to_avoid": [
+      "Do not burn plastic waste.",
+      "Do not dump plastics into drains, rivers, oceans, or soil."
+    ],
+    "disposal_guidance": "General guidance: segregate clean recyclable plastics into dry waste streams and send electronic plastic housings to authorized e-waste collectors.",
+    "source_references": [
+      {
+        "title": "CPCB India - Official Environmental Guidelines",
+        "url": "https://cpcb.gov.in"
+      }
+    ]
+  }
+}

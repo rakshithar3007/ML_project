@@ -1,0 +1,4 @@
+model_name,test_accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,num_parameters,model_size_mb,avg_inference_latency_ms,training_duration_sec
+efficientnet_b0,0.7585,0.7666,0.8072,0.7772,0.7548,4022920,15.75,29.017,2916.11
+mobilenet_v3_large,0.7988,0.8711,0.8601,0.8416,0.7891,4217404,16.28,16.347,55.66
+resnet50,0.8111,0.8347,0.8417,0.8294,0.8088,23532620,90.07,78.644,171.25
